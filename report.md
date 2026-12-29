@@ -25,13 +25,13 @@
 設矩陣維度為 $m \times n$，非零項數量為 $t$：
 
 ### 時間複雜度
-- `operator>>`：$O(m + n + t)$（依序建立標頭並插入各非零項，最壞情況需走訪同列與同欄）。
-- `operator<<`：$O(m + t)$。
-- Copy Constructor / `operator=`：$O(m + n + t)$。
-- `~Matrix()`：$O(m + n + t)$（逐一將節點回收至 `av`）。
-- `operator+` / `operator-`：$O(m + n + t_1 + t_2)$。
-- `operator*`：$O(m \cdot p + \text{非零項配對次數})$。
-- `Transpose()`：$O(m + n + t)$。
+- `operator>>`：O(m + n + t)（依序建立標頭並插入各非零項，最壞情況需走訪同列與同欄）。
+- `operator<<`：O(m + t)。
+-  Copy Constructor / `operator=`：O(m + n + t)。
+- `~Matrix()`：O(m + n + t)。
+- `operator+` / `operator-`：O(m + n + t_1 + t_2)。
+- `operator*`：O(m \cdot p + \text{非零項配對次數})。
+- `Transpose()`：O(m + n + t)。
 
 ### 空間複雜度
 - 此表示法僅需儲存總標頭、$m$ 個列標頭、$n$ 個欄標頭與 $t$ 個非零項節點，空間複雜度為 $O(m + n + t)$。相較於二維陣列所需的 $O(m \cdot n)$，在稀疏矩陣下可大幅節省記憶體。
